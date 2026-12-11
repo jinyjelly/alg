@@ -599,7 +599,7 @@ const BADGES = {
   b1: ['🦉', '문자 사용 마스터', '기호 생략 부엉이 교수 격파'], b2: ['👻', '일차식 마스터', '동류항 유령 사서 격파'], b3: ['🐸', '일차식 계산 마스터', '일차식 늪 개구리 왕 격파'],
   b4: ['🧙', '문자와 식 정복자', '흑마법사 엑스 격파'], trainer: ['⚔️', '트레이너 킬러', '트레이너 5명 이기기'], rival: ['🔥', '라이벌 완승', '라이벌에게 3번 모두 이기기'], rare: ['✨', '희귀 헌터', '희귀 몬스터 잡기'], dex: ['📖', '도감 완성', '몬스터 도감 다 채우기'], c10: ['🔥', '콤보 장인', '10콤보 달성'], c20: ['⚡', '콤보 전설', '20콤보 달성'],
   nohit: ['🛡️', '무적', '피해 없이 보스 격파'], q100: ['📚', '백 문제 돌파', '정답 100개'], p5: ['🥚', '펫 수집가', '펫 5종 모으기'], lv10: ['⭐', '레벨 10', '레벨 10 달성'],
-  granny: ['🔔', '친절한 이웃', '빵집 할머니의 고양이 방울 찾아 드리기'], potion: ['🧪', '약초 배달부', '달빛 약초 가져다주기'], safe: ['🔐', '금고 해커', '문자 박사의 금고 열기'], home: ['🏠', '집 탐험가', '네 집의 숨은 물건 모두 찾기'],
+  granny: ['🔔', '친절한 이웃', '빵집 할머니의 고양이 방울 찾아 드리기'], potion: ['🧪', '약초 배달부', '달빛 약초 가져다주기'], safe: ['🔐', '금고 해커', '문자 박사의 금고 열기'], home: ['🏠', '집 탐험가', '여덟 집의 숨은 물건 모두 찾기'],
 };
 const CARDS = [
   { ic: '⚔️', n: '마법 지팡이', d: '공격력 +5', f: () => S.atk += 5 },
@@ -933,7 +933,7 @@ async function showQR(pin) {
 }
 
 // ---------- 월드 맵 (걸어 다니는 모험) ----------
-const TS = 16, VW = 11, VH = 9, MAINW = 31, MW = 56, MH = 56, MAPV = 1;
+const TS = 16, VW = 11, VH = 9, MAINW = 31, MW = 68, MH = 56, MAPV = 2;
 const GATES = { 1: [25, 39], 2: [5, 25], 3: [15, 11], 4: [15, 5] };
 const SPAWN = { x: 15, y: 53, dir: 'up' };
 const ZONES = [
@@ -947,18 +947,26 @@ const ROOMS = [
   { id: 6, kind: 'potion', name: '🧪 물약 가게', x0: 33, y0: 40, door: [5, 48], out: [5, 49], g: ['#cfe8d4', '#b8dcc0'], wall: '#e4f0dc', wall2: '#c8dcc0', mat: '#3a9a5a', rug: '#5ac08a',
     T: ['YYYYYYY0000', 'YAAnAAYYYYY', 'YoooooYApUY', 'YLooooooooY', 'YoooJJooodY', 'YjoooooiogY', 'YYYYYEYYYYY'] },
   { id: 7, kind: 'lab', name: '📜 문자 연구소', x0: 45, y0: 40, door: [24, 48], out: [24, 49], g: ['#c4cede', '#aebad0'], wall: '#d6e4f4', wall2: '#bccde4', mat: '#4a6ad0', rug: '#8a5ae0',
-    T: ['YYYYYYYYYYY', 'YkGGGnpYkkY', 'YoooooaYooY', 'YoJJoooooVY', 'YoJJooooooY', 'YdoooooYoFY', 'YYYYYEYYYYY'] },
+    T: ['YYYYYYYYYYY', 'YkGGGnpYkkY', 'YoooooaYooY', 'YoJJoooooVY', 'YoJJoooooKY', 'YdoooooYoFY', 'YYYYYEYYYYY'] },
   { id: 8, kind: 'home', name: '🍞 빵집 할머니 댁', x0: 33, y0: 47, door: [5, 53], out: [5, 54], g: ['#c8955a', '#a8743e'], wall: '#f6e6cc', wall2: '#e8d2b0', mat: '#b0703a', rug: '#e05a5a',
     T: ['YYYYYYYYYYY', 'YIIYnpkUYYY', 'YoooooooozY', 'YJJoJJooozY', 'YoooooooggY', 'YjooooooodY', 'YYYYYEYYYYY'] },
   { id: 9, kind: 'fortune', name: '🔮 점술가의 탑', x0: 45, y0: 47, door: [24, 53], out: [24, 54], g: ['#3a2a5a', '#33264e'], wall: '#4a3a6a', wall2: '#3a2a5a', mat: '#7a4ac0', rug: '#8a3aa0',
-    T: ['00YYYYYYY00', '0YYknpnkYY0', 'YYoooooooYY', 'YioooOoooiY', 'YooaaaaaooY', 'YYodoooojYY', '0YYYYEYYYY0'] },
+    T: ['00YYYYYYY00', '0YYknpnkYY0', 'YYoooooooYY', 'YioooOoooiY', 'YKoaaaaaooY', 'YYodoooojYY', '0YYYYEYYYY0'] },
+  { id: 11, kind: 'lab', cz: 2, name: '📚 도서관 서재', x0: 33, y0: 2, door: [25, 29], out: [25, 30], g: ['#c8a878', '#b89868'], wall: '#e8d8b8', wall2: '#d4c4a0', mat: '#8a3a3a', rug: '#8a3a3a',
+    T: ['YYYYYYYYYYY', 'YkkknpkkkkY', 'YoooooooooY', 'YoJJoooJJoY', 'YoooooooooY', 'YdoooooooKY', 'YYYYYEYYYYY'] },
+  { id: 12, kind: 'potion', cz: 2, name: '🖋️ 잉크 공방', x0: 45, y0: 2, door: [26, 36], out: [26, 37], g: ['#b8c4d8', '#a4b0c8'], wall: '#dce4f0', wall2: '#c4d0e4', mat: '#3a3a6a', rug: '#4a4a8a',
+    T: ['0000YYYYYYY', 'YYYYYAAnAAY', 'YpUnYoooooY', 'YoooooooooY', 'YdoooJJoLoY', 'YKoooaoooiY', 'YYYYYEYYYYY'] },
+  { id: 13, kind: 'home', cz: 3, name: '🐸 개구리 뱃사공의 집', x0: 57, y0: 2, door: [26, 15], out: [26, 16], g: ['#9ab07a', '#8aa06a'], wall: '#e4ecd4', wall2: '#ccd8b8', mat: '#3a8a5a', rug: '#5aa070',
+    T: ['YYYYYYYYYYY', 'YnpkYYYknpY', 'YoooYYYoooY', 'YoooooooooY', 'YJJooaoooKY', 'YgooooooojY', 'YYYYYEYYYYY'] },
+  { id: 14, kind: 'fortune', cz: 3, name: '🌙 달빛 정자', x0: 57, y0: 40, door: [6, 16], out: [6, 17], g: ['#2a3460', '#262e58'], wall: '#4a5a8a', wall2: '#3a4a7a', mat: '#c8c0e8', rug: '#6a5ab0',
+    T: ['000YYkYY000', '000YoooY000', '00YoooooY00', '0YiooOooiY0', 'YKooaaaoojY', '0YoooaoooY0', '0YYYYEYYYY0'] },
 ];
-ROOMS.forEach(r => { r.indoor = 1; r.unit = 0; r.inn = [r.x0 + 5, r.y0 + 5]; r.exit = [r.x0 + 5, r.y0 + 6]; });
+ROOMS.forEach(r => { r.indoor = 1; r.unit = 0; r.inn = [r.x0 + 5, r.y0 + 5]; r.exit = [r.x0 + 5, r.y0 + 6]; r.cz = r.cz || 1; });
 const VOIDZ = { id: 10, indoor: 1, kind: 'void', unit: 0, name: '', x0: -99, y0: -99, g: ['#000', '#000'] };
-const zoneAt = (y, x) => (x !== undefined && x >= 33 && y >= 40) ? (ROOMS.find(r => x >= r.x0 && x <= r.x0 + 10 && y >= r.y0 && y <= r.y0 + 6) || VOIDZ) : (x !== undefined && x >= 34 && y >= 13 && y <= 37) ? CAVE : ZONES.find(z => y >= z.y0 && y <= z.y1);
-const HOUSES = [{ x: 3, y: 46, w: 5, h: 3, roof: '#3a9a5a' }, { x: 22, y: 46, w: 5, h: 3, roof: '#4a6ad0' }, { x: 3, y: 51, w: 5, h: 3, roof: '#b0703a' }, { x: 22, y: 51, w: 5, h: 3, roof: '#7a4ac0', tower: 1 }];
+const zoneAt = (y, x) => (x !== undefined && x >= 33 && (y >= 40 || y <= 10)) ? (ROOMS.find(r => x >= r.x0 && x <= r.x0 + 10 && y >= r.y0 && y <= r.y0 + 6) || VOIDZ) : (x !== undefined && x >= 34 && y >= 13 && y <= 37) ? CAVE : ZONES.find(z => y >= z.y0 && y <= z.y1);
+const HOUSES = [{ x: 3, y: 46, w: 5, h: 3, roof: '#3a9a5a' }, { x: 22, y: 46, w: 5, h: 3, roof: '#4a6ad0' }, { x: 3, y: 51, w: 5, h: 3, roof: '#b0703a' }, { x: 22, y: 51, w: 5, h: 3, roof: '#7a4ac0', tower: 1 }, { x: 23, y: 27, w: 5, h: 3, roof: '#8a3a3a' }, { x: 24, y: 34, w: 5, h: 3, roof: '#3a3a6a' }, { x: 24, y: 13, w: 5, h: 3, roof: '#3a8a5a' }, { x: 4, y: 14, w: 5, h: 3, roof: '#c8c0e8', tower: 1 }];
 const TXT = {
-  village: ['🪄 <b>마법 마을</b>', '북쪽 약초 정원의 생울타리 길을 지그재그로 지나면, 오른쪽 위 끝에서 부엉이 교수가 도서관 입구를 지키고 있어요.', '⚠️ 보스들은 마법 결계에 싸여 있어요. 그 지역에 숨겨진 <b>💎 룬 수정 3개</b>를 모아야 결계가 풀려요.', '🏠 마을 집 네 채(물약 가게, 연구소, 빵집, 점술가의 탑)에 모두 들어갈 수 있어요. 문 앞에서 ▲!', '길을 잃으면 <b>START → 🗺️ 지도</b>를 열어 보세요.'],
+  village: ['🪄 <b>마법 마을</b>', '북쪽 약초 정원의 생울타리 길을 지그재그로 지나면, 오른쪽 위 끝에서 부엉이 교수가 도서관 입구를 지키고 있어요.', '⚠️ 보스들은 마법 결계에 싸여 있어요. 그 지역에 숨겨진 <b>💎 룬 수정 5개</b>(바깥 3개 + 집 안 2개)를 모아야 결계가 풀려요.', '🏠 마을 집 네 채(물약 가게, 연구소, 빵집, 점술가의 탑)에 모두 들어갈 수 있어요. 문 앞에서 ▲!', '길을 잃으면 <b>START → 🗺️ 지도</b>를 열어 보세요.'],
   c1: ['📘 <b>문자의 사용 안내판</b>', '곱셈 기호 생략: 수는 문자 앞에, 문자는 알파벳 순서로<br>3 × a × b = 3ab · 1 × a = a · (−1) × a = −a · 0.1 × a = 0.1a', '같은 문자의 곱은 거듭제곱: a × a × a = a³<br>괄호와 수의 곱: (a + b) × 2 = 2(a + b)', '나눗셈 기호 생략: 분수로! a ÷ 3 = a/3 · 앞에서부터 차례로'],
   w1: ['⚠️ 이 앞 도서관 입구를 <b>기호 생략 부엉이 교수</b>가 막고 있다!'],
   c2: ['📘 <b>식의 값과 일차식 안내판</b>', '식의 값: 문자에 수를 대입! 음수는 괄호를 씌워서<br>x = −2일 때 3x + 1 = 3 × (−2) + 1 = −5', '항, 계수(부호 포함!), 상수항, 차수<br>차수가 1인 다항식 = 일차식', '동류항: 문자와 차수가 같은 항 · 상수항끼리도 동류항<br>도서관은 방과 문으로 이어져 있어요. 방마다 들러 보세요!'],
@@ -969,10 +977,14 @@ const TXT = {
 };
 let SIGNS = {};
 const NPCS = [
-  { x: 14, y: 52, name: '교장 선생님', look: { shirt: '#5a3a8a', hair: '#e8e8e8', style: 'cap', cap: '#3a2a6a' }, talk: () => [`어서 오게, 견습 마법사 <b>${esc(S.name)}</b>!`, '흑마법사 엑스가 마법 문자를 훔쳐 탑에 숨어 버렸다네. 그 뒤로 마을의 식들이 엉망이 되었지.', '약초 정원, 끝없는 도서관, 달빛 늪을 지나 나선탑까지 가 주겠나?', '보스들은 마법 결계에 싸여 있네. 지역마다 숨겨진 <b>💎 룬 수정 3개</b>를 모아야 싸울 수 있지. 수정은 <b>마법 거울 수호자</b>가 지키고 있다네.', '🎮 <b>방향키</b>로 이동, <b>A</b>로 말 걸기·조사하기, <b>START</b>로 메뉴!<br>마을 집 <b>네 채</b>에도 들어가 보게. 다들 부탁할 일이 있을 걸세.'] },
+  { x: 14, y: 52, name: '교장 선생님', look: { shirt: '#5a3a8a', hair: '#e8e8e8', style: 'cap', cap: '#3a2a6a' }, talk: () => [`어서 오게, 견습 마법사 <b>${esc(S.name)}</b>!`, '흑마법사 엑스가 마법 문자를 훔쳐 탑에 숨어 버렸다네. 그 뒤로 마을의 식들이 엉망이 되었지.', '약초 정원, 끝없는 도서관, 달빛 늪을 지나 나선탑까지 가 주겠나?', '보스들은 마법 결계에 싸여 있네. 지역마다 숨겨진 <b>💎 룬 수정 5개</b>(바깥 3개 + 집 안 2개)를 모아야 싸울 수 있지. 수정은 <b>마법 거울 수호자</b>가 지키고 있다네.', '🎮 <b>방향키</b>로 이동, <b>A</b>로 말 걸기·조사하기, <b>START</b>로 메뉴!<br>마을 집 <b>네 채</b>에도 들어가 보게. 다들 부탁할 일이 있을 걸세.'] },
   { x: 19, y: 49, name: '펫 상인', look: { shirt: '#d08a2a', hair: '#5a3a1a' }, talk: () => ['마법 알 하나에 코인 100개! 어떤 펫이 나올까?'], act: () => petPage() },
   { x: 11, y: 49, name: '기록관', look: { shirt: '#4a7bd0', hair: '#2a2a2a', style: 'long' }, talk: () => ['틀린 문제는 전부 오답 노트에 기록해 두었어. 복습하고 출발하렴!'], act: () => notePage() },
   { x: 8, y: 46, name: '꼬마 마법사', look: { shirt: '#e05a8a', hair: '#3a2a1a', style: 'pig' }, talk: () => ['정원은 생울타리 때문에 바로 못 가! 왼쪽으로 돌아 올라갔다가, 다시 오른쪽으로 가야 해.', '정원 구석에서 뭔가 반짝이는 걸 봤어! 룬 수정인가?', '마을 집 네 채 다 가 봤어? 물약 가게, 연구소, 빵집, 점술가의 탑! 서로 얽힌 부탁이 있대.'] },
+  { x: 39, y: 6, name: '서재 사서', look: { shirt: '#8a3a3a', hair: '#5a3a1a', style: 'long' }, talk: () => ['쉿, 여긴 도서관 서재야. 책장 구석에 <b>룬 수정</b>이 하나 있어.', '책 한 권이 <i>a</i>쪽이면 5권은 5<i>a</i>쪽. 문자로 나타내면 몇 권이든 한 번에 쓸 수 있지!'] },
+  { x: 51, y: 5, name: '잉크 장인', look: { shirt: '#3a3a6a', hair: '#222', style: 'spiky' }, talk: () => ['잉크 한 병에 <i>x</i>원, 펜 한 자루에 <i>y</i>원. 잉크 2병과 펜 3자루는 (2<i>x</i> + 3<i>y</i>)원이야.', '2<i>x</i>와 3<i>y</i>는 문자가 달라서 더 합칠 수 없어. 동류항이 아니거든!', '공방 구석에 룬 수정이 있어. 가져가 봐!'] },
+  { x: 63, y: 5, name: '개구리 뱃사공', look: { shirt: '#3a8a5a', hair: '#2a4a2a', style: 'cap', cap: '#a8743a' }, talk: () => ['개굴! 내 배는 한 번에 <i>x</i>명을 태우지. 3번 왕복하면 3<i>x</i>명이 건너간다네.', '−2(<i>x</i> − 4)를 풀면? 괄호 안 모든 항에 −2를 곱해서 −2<i>x</i> + 8!', '집 안쪽에 룬 수정이 있다네. 개굴!'] },
+  { x: 60, y: 42, name: '달빛 시인', look: { shirt: '#6a5ab0', hair: '#e8e8e8', style: 'long' }, talk: () => ['달빛 아래 시 한 수… "<i>x</i> = −3일 때, 2<i>x</i> + 7은 1이로다."', '음수를 대입할 땐 괄호를 씌워야 해. 2 × (−3) + 7 = 1!', '정자 구석에 룬 수정이 반짝이고 있어.'] },
   { x: 36, y: 43, name: '물약 가게 주인', look: { shirt: '#3a9a5a', hair: '#5a3a1a', style: 'long' }, talk: () => potionTalk() },
   { x: 50, y: 43, name: '문자 박사', look: { shirt: '#f4f4f4', hair: '#8a8a8a', style: 'spiky' }, talk: () => profTalk() },
   { x: 36, y: 51, name: '빵집 할머니', look: { shirt: '#e0a05a', hair: '#f0f0f0', style: 'long' }, talk: () => grannyTalk() },
@@ -1065,7 +1077,7 @@ function buildMap() {
   for (let y = 46; y <= 54; y++) for (let x = 1; x < MAINW - 1; x++) if (g[y][x] === '.' && rnd() < .07) set(x, y, 'f');
   for (const [x, y] of [[1, 46], [29, 46], [1, 51], [29, 51], [11, 52], [19, 52], [20, 46]]) set(x, y, 'T');
   set(1, 43, 'X');
-  for (const h of HOUSES) rect(h.x, h.y, h.w, h.h, 'H');
+  for (const h of HOUSES) rect(h.x, h.y, h.w, h.h, 'H'); set(23, 16, '.'); set(28, 16, 'X'); set(12, 22, 'K');
   sign(12, 48, 'village'); sign(24, 40, 'w1'); sign(4, 45, 'c1');
 
   rect(0, MH - 1, MAINW, 1, 'T'); rect(0, 0, 1, MH, 'T'); rect(MAINW - 1, 0, 1, MH, 'T'); rect(0, 0, 1, 11, 'C'); rect(MAINW - 1, 0, 1, 11, 'C');
@@ -1089,7 +1101,7 @@ function buildMap() {
   }
   for (let x = 31; x <= 34; x++) set(x, 37, 'q'); set(35, 37, 'v'); set(30, 37, 'Q');
   // ---- 집 안 4채 (지도 오른쪽 아래) ----
-  rect(33, 40, MW - 33, MH - 40, '0');
+  rect(33, 40, MW - 33, MH - 40, '0'); rect(33, 0, MW - 33, 11, '0');
   for (const r of ROOMS) { r.T.forEach((row, dy) => [...row].forEach((c, dx) => set(r.x0 + dx, r.y0 + dy, c))); set(r.door[0], r.door[1], 'D'); }
   for (const id in GATES) { const [x, y] = GATES[id]; set(x, y, id == 4 ? '=' : '.'); }
   for (const n of NPCS) set(n.x, n.y, g[n.y][n.x] === '=' ? '=' : g[n.y][n.x] === 'o' ? 'o' : '.');
@@ -1127,7 +1139,7 @@ function pickTrainers(g, rnd) {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       if (blockedT(x, y)) continue;
       if (Object.values(GATES).some(([gx, gy]) => Math.abs(gx - x) + Math.abs(gy - y) < 4)) continue;
-      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const t = g[y + b] && g[y + b][x + a]; return t && 'SXKQb'.includes(t); })) continue;
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const t = g[y + b] && g[y + b][x + a]; return t && 'SXKQbDH'.includes(t); })) continue;
       if (NPCS.some(n => Math.abs(n.x - x) + Math.abs(n.y - y) < 3)) continue;
       const ds = dirs.filter(d => { const [a, b] = DIRS[d]; for (let k = 1; k <= 3; k++) if (blockedT(x + a * k, y + b * k)) return false; return true; });
       if (ds.length) cand.push([x, y, ds[Math.floor(rnd() * ds.length)]]);
@@ -1276,11 +1288,13 @@ function startWild(kind, opt = {}) {
     exp: m.elite ? 40 : rare === 2 ? 90 : rare ? 50 : 14 + unit * 4, coins: m.elite ? 40 : rare === 2 ? 150 : rare ? 70 : 10 + unit * 4,
     intro: m.elite ? '💎 수정을 지키는 마법 거울 수호자가 깨어났다!' : rare ? `✨ 희귀 몬스터 ${m.name}${josa(m.name, '이', '가')} 나타났다!` : `앗! ${m.name}${josa(m.name, '이', '가')} 튀어나왔다!` });
 }
-const crystalsIn = zid => (S.crystals || []).filter(k => { const [x, y] = k.split(',').map(Number); return zoneAt(y, x).id === zid; }).length;
-function updCry() { const el = $('#wcry'); if (!el || !W_) return; const z = zoneAt(W_.y, W_.x); if (z.id >= 1 && z.id <= 3 && !S.cleared[z.id]) { el.textContent = `💎 ${crystalsIn(z.id)}/3`; el.style.display = ''; } else el.style.display = 'none'; }
+const czOf = (y, x) => { const z = zoneAt(y, x); return z.indoor ? z.cz : z.id; };
+const NEED = 5;
+const crystalsIn = zid => (S.crystals || []).filter(k => { const [x, y] = k.split(',').map(Number); return czOf(y, x) === zid; }).length;
+function updCry() { const el = $('#wcry'); if (!el || !W_) return; const zz = zoneAt(W_.y, W_.x), z = { id: zz.indoor ? zz.cz : zz.id }; if (z.id >= 1 && z.id <= 3 && !S.cleared[z.id]) { el.textContent = `💎 ${crystalsIn(z.id)}/${NEED}`; el.style.display = ''; } else el.style.display = 'none'; }
 function crystalTalk(x, y) {
   const k = x + ',' + y; if (S.crystals.includes(k)) return say('', ['텅 빈 받침대다. 수정은 이미 가져갔다.']);
-  say('', ['💎 받침대 위에서 <b>룬 수정</b>이 빛나고 있다!', '앗, <b>마법 거울 수호자</b>가 깨어났다!'], () => { const z = zoneAt(y, x); W_.dlg = { pages: [] }; $('#scr').classList.add('enc'); SND.stop(); SND.play('enc'); setTimeout(() => startWild('guard', { unit: z.unit, crystal: k }), 750); });
+  say('', ['💎 받침대 위에서 <b>룬 수정</b>이 빛나고 있다!', '앗, <b>마법 거울 수호자</b>가 깨어났다!'], () => { const z = zoneAt(y, x); W_.dlg = { pages: [] }; $('#scr').classList.add('enc'); SND.stop(); SND.play('enc'); setTimeout(() => startWild('guard', { unit: z.indoor ? z.cz : z.unit, crystal: k }), 750); });
 }
 function press(k) {
   if (!W_ || !document.getElementById('cv')) return;
@@ -1303,7 +1317,7 @@ function say(who, pages, then) { SND.play('talk'); W_.held = null; W_.dlg = { pa
 function showPage() { const d = W_.dlg, w = $('#dwho'); $('#dlg').hidden = false; w.textContent = d.who || ''; w.style.display = d.who ? '' : 'none'; $('#dtx').innerHTML = d.pages[0]; }
 function advance() { SND.play('talk'); const d = W_.dlg; d.pages.shift(); if (d.pages.length) return showPage(); W_.dlg = null; $('#dlg').hidden = true; if (d.then) d.then(); }
 function bossTalk(b) {
-  if (b.id <= 3 && crystalsIn(b.id) < 3) return say(b.name, [`“${b.intro}”`, `🔒 ${b.name}${josa(b.name, '은', '는')} 결계에 싸여 있어서 공격할 수 없다!`, `이 지역에 숨겨진 <b>💎 룬 수정 3개</b>를 모아 와야 결계가 풀려. (지금 <b>${crystalsIn(b.id)}/3</b>)`, '수정은 길 끝이나 들판 구석에서 반짝이고 있어. 길을 잃으면 START → 🗺️ 지도!']);
+  if (b.id <= 3 && crystalsIn(b.id) < NEED) return say(b.name, [`“${b.intro}”`, `🔒 ${b.name}${josa(b.name, '은', '는')} 결계에 싸여 있어서 공격할 수 없다!`, `이 지역에 숨겨진 <b>💎 룬 수정 5개</b>(바깥 3개 + 집 안 2개)를 모아 와야 결계가 풀려. (지금 <b>${crystalsIn(b.id)}/${NEED}</b>)`, '수정은 길 끝이나 들판 구석에서 반짝이고 있어. 길을 잃으면 START → 🗺️ 지도!']);
   say(b.name, [`“${b.intro}”`], async () => { if (await ask(`<b>${b.name}</b>에게 도전할까요?<br><span style="font-size:13px;color:var(--sub)">${b.d} · HP ${b.hp}</span>`, '⚔️ 도전!', '나중에')) battle(b); });
 }
 
@@ -1351,7 +1365,7 @@ function draw() {
   const meZ = zoneAt(W_.y, W_.x);
   for (const n of NPCS) if (meZ.indoor ? zoneAt(n.y, n.x) === meZ : !zoneAt(n.y, n.x).indoor) ents.push({ y: n.y * TS, f: () => person(ctx, n.x * TS - camX, n.y * TS - camY, n.look, 'down', 0) });
   for (const b of BOSSES) if (!S.cleared[b.id]) { const [bx, by] = GATES[b.id]; ents.push({ y: by * TS, f: () => { const bob = Math.round(Math.sin(W_.frame / 280 + b.id) * 1.5); ctx.imageSmoothingEnabled = true; ctx.drawImage(svgImg(b.svg), bx * TS - camX - 10, by * TS - camY - 18 + bob, 36, 33); ctx.imageSmoothingEnabled = false;
-      if (b.id <= 3 && crystalsIn(b.id) < 3) { const a = .35 + .2 * Math.sin(W_.frame / 300); ctx.strokeStyle = `rgba(190,120,255,${a + .3})`; ctx.fillStyle = `rgba(170,110,255,${a * .5})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx * TS - camX + 8, by * TS - camY - 2, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } } }); }
+      if (b.id <= 3 && crystalsIn(b.id) < NEED) { const a = .35 + .2 * Math.sin(W_.frame / 300); ctx.strokeStyle = `rgba(190,120,255,${a + .3})`; ctx.fillStyle = `rgba(170,110,255,${a * .5})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx * TS - camX + 8, by * TS - camY - 2, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } } }); }
   const now = performance.now();
   const bubble = (sx, sy) => { ctx.fillStyle = '#fff'; ctx.fillRect(sx + 4, sy - 13, 9, 11); ctx.fillStyle = '#222'; ctx.fillRect(sx + 4, sy - 13, 9, 1); ctx.fillRect(sx + 4, sy - 3, 9, 1); ctx.fillRect(sx + 3, sy - 12, 1, 9); ctx.fillRect(sx + 13, sy - 12, 1, 9); ctx.fillStyle = '#e0233a'; ctx.fillRect(sx + 7, sy - 11, 3, 5); ctx.fillRect(sx + 7, sy - 5, 3, 2); };
   const entPos = e => { if (!e.mv) return [e.x * TS, e.y * TS]; const k = Math.min(1, (now - e.mv.t0) / 170); return [(e.mv.fx + (e.x - e.mv.fx) * k) * TS, (e.mv.fy + (e.y - e.mv.fy) * k) * TS]; };
@@ -1455,6 +1469,10 @@ function drawIndoor(R, t, x, y, z, h) {
     case 'V': floor(); R('#00000040', 2, 14, 12, 2); R('#3a4256', 2, 1, 12, 14); R('#5a6480', 3, 2, 10, 12); R('#d0d4e0', 6, 5, 4, 4); R('#222', 7, 6, 2, 2);
       R((S.house && S.house.safe) ? '#5ff27a' : (Math.floor(f / 500) % 2 ? '#ff5d6c' : '#7a2a30'), 11, 3, 1, 1); R('#8a96b0', 11, 8, 1, 3); break;
     case 'F': floor(); R('#00000030', 3, 14, 10, 2); R('#6a4a2a', 7, 8, 2, 7); R('#6a4a2a', 4, 13, 2, 2); R('#6a4a2a', 10, 13, 2, 2); R('#d4a83a', 3, 3, 10, 4); R('#a8843a', 3, 6, 10, 1); R('#5a2a8a', 2, 3, 2, 4); R('#222', 12, 4, 2, 2); break;
+    case 'K': { floor(); const got = S.crystals && S.crystals.includes(x + ',' + y), c = { 1: '#5cf09a', 2: '#7aa8ff', 3: '#ffad5c' }[z.cz] || '#c08cff';
+      R('#00000035', 3, 14, 10, 2); R('#8a8aa2', 4, 11, 8, 3); R('#6a6a82', 3, 13, 10, 2);
+      if (!got) { const b = Math.round(Math.sin(f / 250 + x)); R(c + '50', 3, b, 10, 11); R(c, 7, 1 + b, 2, 1); R(c, 6, 2 + b, 4, 1); R(c, 5, 3 + b, 6, 4); R(c, 6, 7 + b, 4, 1); R(c, 7, 8 + b, 2, 1); R('#ffffff', 6, 3 + b, 1, 2); }
+      break; }
     default: floor();
   }
 }
@@ -1547,6 +1565,31 @@ defS(3, [[1, 3], [9, 3]], { id: 'f_candle', lines: ['🕯️ 보라색 초. 촛�
 defS(3, [[5, 3]], { id: 'f_ball', lines: ['🔮 수정 구슬을 들여다보니 글자가 떠오른다: "모든 식은 <i>ax</i> + <i>b</i> 꼴로 정리하라…"', '동류항끼리 모으면 일차식은 늘 이 모양이 되지!'], reward: 'hint' });
 defS(3, [[3, 5]], { id: 'f_drawer', special: 'bell', lines: ['🗄️ 점술가의 서랍. 타로 카드와 별 모양 단추, 그리고…'], reward: 30 });
 defS(3, [[8, 5]], { id: 'f_plant', lines: ['🪻 신비한 보랏빛 꽃 화분. 꽃잎 사이에 동전이 있다!'], reward: 20 });
+defS(4, [[1, 1], [2, 1], [3, 1], [6, 1], [7, 1], [8, 1], [9, 1]], { id: 's_shelf', lines: ['📚 서재 책장. 「식의 값 백과」: "<i>a</i> = 2, <i>b</i> = −1일 때 3<i>a</i> − <i>b</i> = 6 + 1 = 7"'], reward: 'hint' });
+defS(4, [[4, 1]], { id: 's_win', lines: ['🪟 창밖으로 끝없이 이어진 책장이 보인다.'], reward: 20 });
+defS(4, [[5, 1]], { id: 's_photo', lines: ['🖼️ 초상화: "기호 생략의 달인". 3 × <i>a</i> × <i>b</i> = 3<i>ab</i>라고 쓰인 두루마리를 들고 있다.'], reward: 20 });
+defS(4, [[2, 3], [3, 3]], { id: 's_desk1', lines: ['📖 독서대 위 책: "항이 2개인 다항식 2<i>x</i> − 5에서 <i>x</i>의 계수는 2, 상수항은 −5"', '책 사이에서 동전을 찾았다!'], reward: 40 });
+defS(4, [[7, 3], [8, 3]], { id: 's_desk2', lines: ['📖 다른 독서대: "<i>x</i><sup>2</sup> + 3<i>x</i>는 차수가 2이므로 일차식이 아니다."'], reward: 'hint' });
+defS(4, [[1, 5]], { id: 's_drawer', lines: ['🗄️ 서재 서랍. 책갈피와 동전!'], reward: 30 });
+defS(5, [[5, 1], [6, 1], [8, 1], [9, 1]], { id: 'k_shelf', lines: ['🖋️ 잉크병 선반. 병마다 "2<i>a</i> mL", "<i>a</i> + 3 mL"… 라벨이 붙어 있다.'], reward: 30 });
+defS(5, [[7, 1]], { id: 'k_win', lines: ['🪟 창밖으로 도서관 천장의 별 그림이 보인다.'], reward: 20 });
+defS(5, [[1, 2]], { id: 'k_photo', lines: ['🖼️ 공방 개업 사진. "잉크 1병 <i>x</i>원, 10병 사면 1병 공짜 → 10<i>x</i>원에 11병"'], reward: 20 });
+defS(5, [[2, 2]], { id: 'k_cool', lines: ['🧊 잉크 보관함. 차가운 잉크병 사이에 동전이 있다!'], reward: 30 });
+defS(5, [[3, 2]], { id: 'k_win2', lines: ['🪟 작은 창. 창틀에 "(3<i>x</i> + 2) + (<i>x</i> − 5) = 4<i>x</i> − 3"이라고 긁혀 있다.'], reward: 'hint' });
+defS(5, [[5, 4], [6, 4]], { id: 'k_table', lines: ['🖊️ 작업대. 주문서: "펜 <i>x</i>자루를 한 자루에 500원씩 → 500<i>x</i>원"', '작업대 밑에 동전도 있다!'], reward: 40 });
+defS(5, [[8, 4]], { id: 'k_pot', lines: ['🫕 잉크 끓이는 솥. 보글보글… 솥 옆에 동전이 있다!'], reward: 30 });
+defS(5, [[1, 4]], { id: 'k_drawer', lines: ['🗄️ 공방 서랍. 깃펜과 동전!'], reward: 30 });
+defS(5, [[9, 5]], { id: 'k_candle', lines: ['🕯️ 잉크 말리는 촛불. 받침 아래에 동전이 있다!'], reward: 20 });
+defS(6, [[1, 1], [9, 1]], { id: 'g_win', lines: ['🪟 창밖으로 달빛 늪의 나무다리가 보인다.'], reward: 20 });
+defS(6, [[2, 1], [8, 1]], { id: 'g_photo', lines: ['🖼️ 뱃사공 그림: 배 한 척에 <i>x</i>명, 배 4척이면 4<i>x</i>명!'], reward: 20 });
+defS(6, [[3, 1], [7, 1]], { id: 'g_shelf', lines: ['📚 뱃사공의 항해 일지: "−(<i>x</i> − 3) = −<i>x</i> + 3. 괄호 앞 −는 모든 부호를 바꾼다!"'], reward: 'hint' });
+defS(6, [[1, 4], [2, 4]], { id: 'g_table', lines: ['🍵 찻상 위 쪽지: "2(<i>x</i> + 1) + 3(<i>x</i> − 2) = 5<i>x</i> − 4"', '찻잔 밑에 동전이 있다!'], reward: 40 });
+defS(6, [[1, 5]], { id: 'g_sack', lines: ['🌾 그물 더미. 그물코 사이에 동전이 끼어 있다!'], reward: 30 });
+defS(6, [[9, 5]], { id: 'g_plant', lines: ['🪷 연꽃 화분. 꽃잎 위에 동전이 있다!'], reward: 20 });
+defS(7, [[5, 0]], { id: 'm_shelf', lines: ['📚 시집 「일차식의 노래」: "괄호를 풀고, 동류항끼리 모으면, <i>ax</i> + <i>b</i>로 돌아오리라."'], reward: 'hint' });
+defS(7, [[2, 3], [8, 3]], { id: 'm_candle', lines: ['🕯️ 달빛 초. 촛농 아래에서 동전을 찾았다!'], reward: 20 });
+defS(7, [[5, 3]], { id: 'm_ball', lines: ['🔮 달빛 구슬. "<i>x</i> = −1일 때 −<i>x</i><sup>2</sup>의 값은 −1"이라는 글자가 떠오른다.', '−<i>x</i><sup>2</sup> = −(−1)<sup>2</sup> = −1. 괄호를 조심해!'], reward: 'hint' });
+defS(7, [[9, 4]], { id: 'm_plant', lines: ['🌿 달맞이꽃 화분. 꽃 사이에 동전이 있다!'], reward: 30 });
 const SEARCH_IDS = [...new Set(Object.values(SEARCH).map(o => o.id))];
 
 function searchObj(k) {
@@ -1558,7 +1601,7 @@ function searchObj(k) {
     H.found.push(o.id);
     if (o.reward === 'hint') { S.hints++; pages.push('💡 <b>힌트 두루마리</b>를 얻었다! (힌트 +1)'); }
     else if (o.reward > 0) { S.coins += o.reward; pages.push(`💰 코인 <b>${o.reward}개</b>를 얻었다!`); }
-    if (SEARCH_IDS.every(id => H.found.includes(id))) { badge('home'); pages.push('🏠 네 집의 숨은 물건을 모두 찾았다!'); }
+    if (SEARCH_IDS.every(id => H.found.includes(id))) { badge('home'); pages.push('🏠 여덟 집의 숨은 물건을 모두 찾았다!'); }
     SND.play('coin'); const wc = $('#wcoin'); if (wc) wc.textContent = `💰 ${S.coins}`;
   }
   save(); say('', pages);
@@ -1894,8 +1937,8 @@ function win() {
     const extra = []; S.dex = S.dex || []; S.crystals = S.crystals || [];
     if (b.kind && !b.trainer && !b.rival && !S.dex.includes(b.kind)) { S.dex.push(b.kind); extra.push(`📖 도감에 <b>${b.name}</b>${josa(b.name, '이', '가')} 등록됐어요! (${S.dex.length}/${Object.keys(MON).length})`); }
     if (b.rare) badge('rare'); if (S.dex.length >= Object.keys(MON).length) badge('dex');
-    if (b.crystal && !S.crystals.includes(b.crystal)) { S.crystals.push(b.crystal); const [cx, cy] = b.crystal.split(',').map(Number), zid = zoneAt(cy, cx).id, n = crystalsIn(zid);
-      extra.push(`💎 <b>룬 수정</b>을 얻었다! (이 지역 ${n}/3)`); if (n >= 3) extra.push(`🔓 ${BOSSES[zid - 1].name}의 결계가 풀렸다! 이제 도전할 수 있어요.`); }
+    if (b.crystal && !S.crystals.includes(b.crystal)) { S.crystals.push(b.crystal); const [cx, cy] = b.crystal.split(',').map(Number), zid = czOf(cy, cx), n = crystalsIn(zid);
+      extra.push(`💎 <b>룬 수정</b>을 얻었다! (이 지역 ${n}/${NEED})`); if (n >= NEED) extra.push(`🔓 ${BOSSES[zid - 1].name}의 결계가 풀렸다! 이제 도전할 수 있어요.`); }
     if (b.trainer && !S.beaten.includes(b.trainer)) { S.beaten.push(b.trainer); extra.push(`🗨️ ${b.trName}: “${b.trLose}”`); if (S.beaten.length >= 5) badge('trainer'); }
     if (b.rival) { S.rival = S.rival || {}; S.rival[b.rival] = 'win'; extra.push(`🗨️ ${S.rivalName}: “윽… 졌다! 다음엔 꼭 이길 거야!”`); if ([2, 3, 4].every(k => S.rival[k] === 'win')) badge('rival'); }
     if (b.rare === 2 && Math.random() < .3) { const pp = pick(PETS.filter(x => x.r === '전설')); if (!S.pets.includes(pp.id)) { S.pets.push(pp.id); extra.push(`🎁 황금 부엉이가 남긴 알에서 <b>[전설] ${pp.e} ${pp.n}</b>이 태어났다!`); } }
